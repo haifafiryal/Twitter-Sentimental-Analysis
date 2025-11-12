@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Twitter Sentiment Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+            padding-top: 50px;
+        }
+        .container {
+            max-width: 600px;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+        }
+        .btn-predict {
+            background-color: #ff4d4d;
+            color: white;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .normal { color: green; }
+        .toxic { color: red; }
+    </style>
+</head>
+<body>
+<div class="container text-center">
+    <h2>Twitter Sentiment Analysis</h2>
+    <p>Enter a tweet to check if it is Toxic or Normal</p>
+
+    <form method="POST" action="/predict">
+        <div class="mb-3">
+            <input type="text" class="form-control" name="tweet" placeholder="Enter tweet" required>
+        </div>
+        <button type="submit" class="btn btn-predict btn-lg">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            <p><strong>Tweet:</strong> {{ text }}</p>
+            <p><strong>Prediction:</strong> 
+                <span class="{{ 'toxic' if 'Toxic' in prediction else 'normal' }}">
+                    {{ prediction }}
+                </span>
+            </p>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>
